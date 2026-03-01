@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scraper-job
+spec:
+  template:
+    metadata:
+      name: scraper
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: scraper
+        image: scraper-image:latest
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PARSER_HOST
+          value: "parser-service"

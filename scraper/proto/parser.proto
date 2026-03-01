@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package parser;
+
+message ParseRequest {
+  string page_url = 1;
+  string raw_html = 2;
+}
+
+enum StatusCode {
+  SUCCESS = 0;
+  DUPLICATE = 1;
+  INVALID = 2;
+  ERROR = 3;
+}
+
+message ParseResponse {
+  StatusCode status = 1;
+  string message = 2;
+  string upc = 3;
+}
+
+service ParserService {
+  // RPC method called by scraper
+  rpc ParseProduct(ParseRequest) returns (ParseResponse);
+}

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtualenv
+venv/
+.env
+
+# Docker
+*.log
+
+# IDE
+.idea/
+*.iml

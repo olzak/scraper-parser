@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package parser;
+
+message ParseRequest {
+  string page_url = 1;   // URL of the book page
+  string raw_html = 2;   // Raw HTML content of the page
+}
+
+enum StatusCode {
+  SUCCESS = 0;   // Parsed and stored successfully
+  DUPLICATE = 1; // Already exists, skipped
+  INVALID = 2;   // Failed validation
+  ERROR = 3;     // Parsing or storage error
+}
+
+message ParseResponse {
+  StatusCode status = 1;  // Status code
+  string message = 2;     // Optional info or error message
+  string upc = 3;         // Optional: UPC of the product
+}
+
+service ParserService {
+  // RPC method called by scraper
+  rpc ParseProduct(ParseRequest) returns (ParseResponse);
+}
